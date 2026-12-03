@@ -4,14 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tesis, veredictos y cartera ficticia de la Fábrica Value.">
 <title>Fábrica Value</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; color: #222; }
-  @media (prefers-color-scheme: dark) { body { background: #111; color: #ddd; } }
+:root { --fondo:#f6f5f1; --papel:#ffffff; --tinta:#17181c; --suave:#5d6270; --linea:#e3e2dc; --rej:#ebeae5;
+  --acento:#2f6b4f; --acento-suave:#d8e9df; --compra:#2f6b4f; --vigila:#a86a12; --descarta:#8a8f9c;
+  --rojo:#c0392b; --ambar:#d39b1f; --verde:#2f8f5b; --gris:#b4b7bf; --modelo:#8a8f9c; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fondo:#121315; --papel:#1b1c1f;
+  --tinta:#ececea; --suave:#a3a7b1; --linea:#2c2e33; --rej:#26282c; --acento:#6fc39a; --acento-suave:#1f3a2d;
+  --compra:#6fc39a; --vigila:#e0a54a; --descarta:#8f94a0; --rojo:#ef6f5f; --ambar:#e9b949; --verde:#5fc48a;
+  --gris:#5b5f68; --modelo:#7d828d; color-scheme: dark; } }
+:root[data-theme="dark"] { --fondo:#121315; --papel:#1b1c1f; --tinta:#ececea; --suave:#a3a7b1; --linea:#2c2e33;
+  --rej:#26282c; --acento:#6fc39a; --acento-suave:#1f3a2d; --compra:#6fc39a; --vigila:#e0a54a; --descarta:#8f94a0;
+  --rojo:#ef6f5f; --ambar:#e9b949; --verde:#5fc48a; --gris:#5b5f68; --modelo:#7d828d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 15px/1.5 system-ui, -apple-system,
+  "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.envoltura { max-width: 1180px; margin: 0 auto; padding: 28px 16px 56px; }
+header.cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  border-bottom: 2px solid var(--tinta); padding-bottom: 14px; margin-bottom: 22px; }
+.marca { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+h1 { margin: 2px 0 0; font-size: 30px; letter-spacing: -.02em; line-height: 1.1; }
+h2 { font-size: 18px; margin: 34px 0 12px; letter-spacing: -.01em; }
+h3 { font-size: 15px; margin: 18px 0 6px; }
+.meta { color: var(--suave); font-size: 13px; text-align: right; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 12px 14px; }
+.kpi .e { font-size: 12px; color: var(--suave); }
+.kpi .v { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.kpi .n { font-size: 12px; color: var(--suave); }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 10px; }
+.filtros button { font: inherit; font-size: 13px; border: 1px solid var(--linea); background: var(--papel);
+  color: var(--tinta); border-radius: 999px; padding: 5px 13px; cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+.tabla { overflow-x: auto; background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: right; font-weight: 600; font-size: 12px; color: var(--suave); padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--linea); white-space: nowrap; }
+th[data-orden] { cursor: pointer; user-select: none; }
+th[data-orden]:hover { color: var(--tinta); }
+td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--rej); white-space: nowrap; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th.i, td.i { text-align: left; }
+td.emp { white-space: normal; min-width: 190px; }
+td.emp a { font-weight: 600; text-decoration: none; }
+td.emp a:hover { text-decoration: underline; }
+.sub { display: block; color: var(--suave); font-size: 12px; font-weight: 400; }
+.ver { display: inline-block; font-size: 12px; font-weight: 650; letter-spacing: .03em; border-radius: 999px;
+  padding: 2px 10px; border: 1.5px solid currentColor; }
+.v-COMPRAR { color: var(--compra); } .v-VIGILAR { color: var(--vigila); } .v-DESCARTAR { color: var(--descarta); }
+.sem { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: normal; min-width: 130px; }
+.sem i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+.s-rojo { background: var(--rojo); } .s-ambar { background: var(--ambar); } .s-verde { background: var(--verde); }
+.s-gris { background: var(--gris); }
+.etiq { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 4px; background: var(--acento-suave);
+  color: var(--tinta); margin-left: 4px; }
+.etiq.aviso { background: var(--ambar); color: #1b1b1b; }
+.neg { color: var(--rojo); } .pos { color: var(--verde); }
+.nota { color: var(--suave); font-size: 13px; }
+.panel { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .dos { grid-template-columns: 1fr; } h1 { font-size: 24px; } .meta { text-align: left; } }
+.graf { width: 100%; height: auto; display: block; }
+.graf .eje { font-size: 10px; fill: var(--suave); } .graf .val { font-size: 11px; fill: var(--tinta); }
+.graf .rej { stroke: var(--rej); }
+.graf .l-precio { fill: none; stroke: var(--tinta); stroke-width: 1.8; }
+.graf .p-precio { fill: var(--tinta); }
+.graf .l-comite { stroke: var(--acento); stroke-width: 2.6; }
+.graf .p-comite { fill: var(--acento); stroke: var(--papel); stroke-width: 1.5; }
+.graf .l-modelo { stroke: var(--modelo); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.graf .banda { fill: var(--acento-suave); }
+.graf .m-esc { stroke: var(--suave); stroke-width: 1.5; } .graf .m-base { stroke: var(--acento); stroke-width: 3; }
+.graf .m-entrada { stroke: var(--vigila); stroke-width: 2; stroke-dasharray: 3 2; }
+.leyenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--suave); margin-top: 6px; }
+.leyenda span::before { content: ""; display: inline-block; width: 16px; height: 0; margin-right: 6px;
+  vertical-align: middle; border-top: 2px solid; }
+.leyenda .lp::before { border-color: var(--tinta); } .leyenda .lc::before { border-color: var(--acento); border-top-width: 3px; }
+.leyenda .lm::before { border-color: var(--modelo); border-top-style: dashed; }
+.obj { border-top: 1px solid var(--rej); padding: 14px 0; }
+.obj:first-child { border-top: 0; padding-top: 4px; }
+.obj .cab-obj { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: var(--suave); }
+.obj .cab-obj b { color: var(--tinta); font-size: 14px; }
+.obj p { margin: 6px 0; }
+.resp { border-left: 3px solid var(--acento); padding: 2px 0 2px 12px; margin-top: 8px; }
+.resp .estado { font-size: 12px; font-weight: 650; letter-spacing: .03em; }
+.fuentes { font-size: 12px; color: var(--suave); overflow-wrap: anywhere; }
+.cita { color: var(--suave); font-size: 12px; }
+.volver { font-size: 14px; color: var(--suave); text-decoration: none; }
+.volver:hover { color: var(--tinta); }
+footer { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 12px; }
+ul.limpia { margin: 6px 0; padding-left: 18px; } ul.limpia li { margin: 3px 0; }
 </style>
 </head>
 <body>
-<h1>Fábrica Value</h1>
-<p>Dashboard en construcción. Se generará automáticamente a partir de la fase 6.</p>
+<div class="envoltura">
+<header class="cab"><div><div class="marca">Fábrica Value</div><h1>Tesis y veredictos</h1></div><div class="meta">Precios al 03/12/2026<br>Actualizado 03/12/2026 16:51 UTC</div></header><div class="kpis"><div class="kpi"><div class="e">Empresas con veredicto</div><div class="v">4</div><div class="n"></div></div><div class="kpi"><div class="e">COMPRAR</div><div class="v">1</div><div class="n"></div></div><div class="kpi"><div class="e">VIGILAR</div><div class="v">1</div><div class="n"></div></div><div class="kpi"><div class="e">DESCARTAR</div><div class="v">2</div><div class="n"></div></div><div class="kpi"><div class="e">Criterios de salida cumplidos</div><div class="v">0</div><div class="n">empresas en rojo</div></div><div class="kpi"><div class="e">Cartera ficticia</div><div class="v"><span class="">+0,0 %</span></div><div class="n">1 posición · equiponderada</div></div></div><h2>Empresas</h2><p class="nota">Valor por acción en tres escenarios, tal como lo fijó el comité, en la moneda del informe. Margen = 1 − precio / valor base, con el precio de hoy.</p><div class="filtros" role="group" aria-label="Filtrar por veredicto"><button type="button" data-v="todas" aria-pressed="true">Todas</button><button type="button" data-v="COMPRAR" aria-pressed="false">Comprar</button><button type="button" data-v="VIGILAR" aria-pressed="false">Vigilar</button><button type="button" data-v="DESCARTAR" aria-pressed="false">Descartar</button></div><div class="tabla"><table id="piezas"><thead><tr><th class="i" data-orden="txt">Empresa</th><th class="i" data-orden="txt">País</th><th class="i" data-orden="txt">Perfil</th><th class="i" data-orden="txt">Veredicto</th><th data-orden="num">Confianza</th><th data-orden="num">Precio</th><th data-orden="num">Pesimista</th><th data-orden="num">Base</th><th data-orden="num">Optimista</th><th data-orden="num">Margen</th><th class="i" data-orden="num">Criterios de salida</th><th data-orden="txt">Tesis</th></tr></thead><tbody><tr data-veredicto="COMPRAR"><td class="i emp" data-v="INNOVIVA, INC."><a href="empresas/INVA.html">INNOVIVA, INC.</a><span class="sub">INVA</span></td><td class="i" data-v="Estados Unidos">Estados Unidos</td><td class="i" data-v="Buffett">Buffett</td><td class="i" data-v="COMPRAR"><span class="ver v-COMPRAR">COMPRAR</span></td><td data-v="76.6">76,6<span class="sub">alta</span></td><td data-v="18.83">18,83 <span class="sub">USD · 02/12/2026</span></td><td data-v="20.75">20,75</td><td data-v="56.97"><b>56,97</b></td><td data-v="89.36">89,36</td><td data-v="0.669475" class="pos">66,9 %<span class="sub">exigido 25 %</span></td><td class="i" data-v="1"><span class="sem"><i class="s-verde"></i>ninguno cumplido (7)</span></td><td data-v="2026-12-02">02/12/2026</td></tr><tr data-veredicto="VIGILAR"><td class="i emp" data-v="GENTEX CORPORATION"><a href="empresas/GNTX.html">GENTEX CORPORATION</a><span class="sub">GNTX <span class="etiq">debate</span></span></td><td class="i" data-v="Estados Unidos">Estados Unidos</td><td class="i" data-v="Mixto">Mixto</td><td class="i" data-v="VIGILAR"><span class="ver v-VIGILAR">VIGILAR</span></td><td data-v="62">62,0<span class="sub">media</span></td><td data-v="19.75">19,75 <span class="sub">USD · 02/12/2026</span></td><td data-v="19.41">19,41</td><td data-v="22.57"><b>22,57</b></td><td data-v="24.03">24,03</td><td data-v="0.124945" class="pos">12,5 %<span class="sub">exigido 25 %</span></td><td class="i" data-v="1"><span class="sem"><i class="s-verde"></i>ninguno cumplido (5)</span></td><td data-v="2026-12-02">02/12/2026</td></tr><tr data-veredicto="DESCARTAR"><td class="i emp" data-v="RICHTECH ROBOTICS INC."><a href="empresas/RR.html">RICHTECH ROBOTICS INC.</a><span class="sub">RR</span></td><td class="i" data-v="Estados Unidos">Estados Unidos</td><td class="i" data-v="Net-net">Net-net</td><td class="i" data-v="DESCARTAR"><span class="ver v-DESCARTAR">DESCARTAR</span> <span class="sub">objeción del fiscal</span></td><td data-v="68.4">68,4<span class="sub">media</span></td><td data-v="0.72">0,72 <span class="sub">USD · 02/12/2026</span></td><td data-v="1.78">1,78</td><td data-v="1.91"><b>1,91</b></td><td data-v="1.93">1,93</td><td data-v="0.623037" class="pos">62,3 %<span class="sub">exigido 43 %</span></td><td class="i" data-v="0"><span class="sem"><i class="s-gris"></i>sin criterios</span></td><td data-v="2026-12-02">02/12/2026</td></tr><tr data-veredicto="DESCARTAR"><td class="i emp" data-v="INGREDION INCORPORATED"><a href="empresas/INGR.html">INGREDION INCORPORATED</a><span class="sub">INGR</span></td><td class="i" data-v="Estados Unidos">Estados Unidos</td><td class="i" data-v="Graham defensivo">Graham defensivo</td><td class="i" data-v="DESCARTAR"><span class="ver v-DESCARTAR">DESCARTAR</span> <span class="sub">objeción del fiscal</span></td><td data-v="27.1">27,1<span class="sub">no se recomienda</span></td><td data-v="88.19">88,19 <span class="sub">USD · 02/12/2026</span></td><td data-v="25.36">25,36</td><td data-v="73.77"><b>73,77</b></td><td data-v="108.51">108,51</td><td data-v="-0.195472" class="neg">-19,5 %<span class="sub">exigido 30 %</span></td><td class="i" data-v="0"><span class="sem"><i class="s-gris"></i>sin criterios</span></td><td data-v="2026-12-02">02/12/2026</td></tr></tbody></table></div><h2>Cartera ficticia del sistema</h2><p class="nota">Todos los COMPRAR, a partes iguales, al precio del día del veredicto. Se venden con las reglas del perfil (criterios de salida, plazo máximo o un veredicto posterior distinto de COMPRAR). Abiertas +0,0 % · cerradas — · 0 de 1 en positivo. La comparación con el MSCI World llega con la medición.</p><div class="tabla"><table><thead><tr><th class="i">Empresa</th><th class="i">Perfil</th><th>Entrada</th><th>Precio entrada</th><th>Precio actual / salida</th><th>Rentabilidad</th><th class="i">Estado</th></tr></thead><tbody><tr><td class="i"><a href="empresas/INVA.html">INVA</a></td><td class="i">Buffett</td><td>02/12/2026</td><td>18,83</td><td>18,83</td><td class="">+0,0 %</td><td class="i">abierta</td></tr></tbody></table></div>
+<footer>Fábrica Value · sistema automático de análisis value (Graham + Buffett). Las cifras las calcula código a partir de datos de la SEC y de precios de mercado; los textos, agentes de IA. <b>No es una recomendación de inversión</b>: puede contener errores y no tiene en cuenta la situación de nadie. Rentabilidades de la cartera ficticia solo por precio, sin dividendos, divisa ni comisiones.</footer>
+</div>
+<script>
+(function(){
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#piezas tbody tr'));
+  document.querySelectorAll('.filtros button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.filtros button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var v = b.getAttribute('data-v');
+      filas.forEach(function(f){ f.hidden = !(v === 'todas' || f.getAttribute('data-veredicto') === v); });
+    });
+  });
+  document.querySelectorAll('#piezas th[data-orden]').forEach(function(th, _){
+    var asc = false;
+    th.addEventListener('click', function(){
+      var i = Array.prototype.indexOf.call(th.parentNode.children, th);
+      var tipo = th.getAttribute('data-orden'); asc = !asc;
+      var cuerpo = document.querySelector('#piezas tbody');
+      filas.sort(function(a, b){
+        var x = a.children[i].getAttribute('data-v') || '', y = b.children[i].getAttribute('data-v') || '';
+        if (tipo === 'num') { x = x === '' ? -1e18 : parseFloat(x); y = y === '' ? -1e18 : parseFloat(y); }
+        return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
+      });
+      filas.forEach(function(f){ cuerpo.appendChild(f); });
+    });
+  });
+})();
+</script>
 </body>
 </html>
